@@ -5,7 +5,7 @@ import {
 } from './data.js';
 import { teamDelta, americanoRounds, vaticanoRound, americanoStandings, liveNew, livePoint, liveResult } from './scoring.js';
 
-const KEY = 'raketo-app-v4';
+const KEY = 'raketo-concepts-v4';
 const subs = new Set();
 const notifySubs = new Set();
 
@@ -221,9 +221,9 @@ export function h2h(aId, bId, sport) {
     return ids.includes(aId) && ids.includes(bId);
   });
   const w = aId === ME_ID ? ms.filter(iWon).length : 0;
-  const h = hash(`h2h-${[aId, bId].sort().join('|')}-${sport}`);
+  const h = Math.abs(hash(`h2h-${[aId, bId].sort().join('|')}-${sport}`));
   const flip = [aId, bId].sort()[0] !== aId;
-  let oldW = h % 5, oldL = (h >> 4) % 5;
+  let oldW = h % 5, oldL = (h >>> 4) % 5;
   if (flip) [oldW, oldL] = [oldL, oldW];
   return { w: w + oldW, l: ms.length - w + oldL, recent: ms };
 }

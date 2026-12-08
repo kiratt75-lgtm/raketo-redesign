@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FAFAF8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Raketo, Concept E: Mono. An unofficial, quiet monochrome design concept for a racket sports app.">
+  <title>Raketo · Concept E · Mono</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&display=swap">
+  <script>
+    // paint the saved theme before the app loads
+    try {
+      var p = JSON.parse(localStorage.getItem('raketo-e-ui-v1') || '{}');
+      var th = p.theme || 'light';
+      if (th === 'system') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = th;
+    } catch (e) { /* default light */ }
+  </script>
+  <link rel="stylesheet" href="css/mono.css">
+</head>
+<body>
+  <div id="app" class="app"></div>
+  <div id="sheet-root"></div>
+  <div id="banner" class="banner" aria-live="polite"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <noscript><p style="padding:24px;font-family:sans-serif">This concept needs JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

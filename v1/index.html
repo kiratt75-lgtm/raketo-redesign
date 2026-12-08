@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Raketo</title>
+  <meta name="description" content="Raketo concept: find partners, book courts, track your rating and play tournaments in tennis, padel and squash.">
+  <meta name="theme-color" content="#070D24">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Raketo">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+  <script>
+    // apply the saved theme before first paint
+    try {
+      var s = JSON.parse(localStorage.getItem('raketo-app-v4') || 'null');
+      var th = s && s.theme ? s.theme : 'dark';
+      if (th === 'system') th = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = th;
+      if (th === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F6F3EC');
+      if (s && s.lang) document.documentElement.lang = s.lang;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div id="app">
+    <div class="boot" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 40 40"><defs><linearGradient id="bg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD43B"/><stop offset="1" stop-color="#FF8A00"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#bg0)"/><path d="M13 30V11h8.2a6 6 0 0 1 0 12H13" fill="none" stroke="#0F1B3D" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m21.5 23 6 7" fill="none" stroke="#0F1B3D" stroke-width="4.2" stroke-linecap="round"/><circle cx="30" cy="11" r="3.2" fill="#0F1B3D"/></svg></div>
+  </div>
+  <noscript><p style="padding:24px;font-family:system-ui">Raketo needs JavaScript to run.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

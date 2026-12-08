@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { join, normalize, extname, sep } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-const PORT = Number(process.env.PORT || 5174);
+const PORT = Number(process.env.PORT || 5175);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -51,5 +51,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Raketo redesign concept: http://localhost:${PORT}/`);
+  console.log(`Raketo concepts: http://localhost:${PORT}/`);
 });
