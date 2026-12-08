@@ -1,0 +1,11 @@
+{
+  "name": "Raketo",
+  "short_name": "Raketo",
+  "description": "Racket sports: partners, courts, rating and tournaments. Unofficial redesign concept.",
+  "start_url": "./#/home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2EEE5",
+  "theme_color": "#0E2A1E",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

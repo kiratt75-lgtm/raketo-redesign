@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sun" cx="24%" cy="12%" r="105%">
+      <stop offset="0" stop-color="#E08A58"/>
+      <stop offset=".42" stop-color="#C9673A"/>
+      <stop offset=".8" stop-color="#A94E28"/>
+      <stop offset="1" stop-color="#8A3C1D"/>
+    </radialGradient>
+    <radialGradient id="vig" cx="50%" cy="46%" r="78%">
+      <stop offset=".55" stop-color="#2A0E04" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2A0E04" stop-opacity=".5"/>
+    </radialGradient>
+    <radialGradient id="ball" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#F1FF9A"/>
+      <stop offset=".6" stop-color="#D7F264"/>
+      <stop offset="1" stop-color="#9DB83A"/>
+    </radialGradient>
+    <!-- fine clay grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .22  0 0 0 0 .08  0 0 0 0 .03  0 0 0 1.1 -.52"/>
+    </filter>
+    <filter id="dust" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .72  0 0 0 1.2 -.72"/>
+    </filter>
+    <!-- uneven, lighter worn patches -->
+    <filter id="patch" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".0045 .008" numOctaves="3" seed="4"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .82  0 0 0 0 .62  0 0 0 1.5 -.62"/>
+    </filter>
+    <!-- drag-mat streaks along the court -->
+    <filter id="streak" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".0018 .11" numOctaves="2" seed="9"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .32  0 0 0 0 .12  0 0 0 0 .04  0 0 0 1.3 -.55"/>
+    </filter>
+    <filter id="worn" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    <mask id="wear">
+      <rect x="-900" y="-600" width="1800" height="1200" fill="#fff"/>
+      <rect x="-900" y="-600" width="1800" height="1200" filter="url(#patch)" opacity=".55"/>
+    </mask>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#sun)"/>
+  <rect width="1600" height="1000" filter="url(#patch)" opacity=".2"/>
+
+  <g transform="translate(820 540) rotate(-17) scale(1.72)">
+    <rect x="-900" y="-600" width="1800" height="1200" filter="url(#streak)" opacity=".5"/>
+    <!-- playing area is swept a touch lighter than the run-off -->
+    <rect x="-475.4" y="-219.4" width="950.8" height="438.8" fill="#F2B48A" opacity=".1"/>
+    <!-- net shadow -->
+    <rect x="2" y="-262" width="20" height="524" fill="#2A0E04" opacity=".42" filter="url(#soft2)"/>
+    <!-- lines -->
+    <g fill="none" stroke="#FBF3E6" stroke-width="2.3" stroke-linecap="square" filter="url(#worn)" mask="url(#wear)" opacity=".94">
+      <rect x="-475.4" y="-219.4" width="950.8" height="438.8"/>
+      <path d="M-475.4 -164.6H475.4M-475.4 164.6H475.4"/>
+      <path d="M-256 -164.6V164.6M256 -164.6V164.6"/>
+      <path d="M-256 0H256"/>
+      <path d="M-475.4 0h7M475.4 0h-7"/>
+    </g>
+    <!-- net -->
+    <path d="M0 -256V256" stroke="#3A1608" stroke-width="2.1"/>
+    <path d="M0 -256V256" stroke="#F6EAD8" stroke-width=".7" opacity=".55" transform="translate(-1.1 0)"/>
+    <circle cx="0" cy="-256" r="3.4" fill="#2A0E04"/>
+    <circle cx="0" cy="256" r="3.4" fill="#2A0E04"/>
+    <!-- ball with its shadow -->
+    <ellipse cx="-333" cy="72" rx="7" ry="4.6" fill="#2A0E04" opacity=".5" filter="url(#soft3)"/>
+    <circle cx="-340" cy="64" r="5.2" fill="url(#ball)"/>
+  </g>
+
+  <!-- long evening shadows falling across the court -->
+  <g fill="#3A1406" filter="url(#soft)" opacity=".34">
+    <path d="M-80 -60 L520 -60 L1280 1060 L560 1060 Z"/>
+    <path d="M1180 -60 L1420 -60 L1700 420 L1700 760 Z" opacity=".8"/>
+  </g>
+  <g fill="#FFD9B0" filter="url(#soft)" opacity=".16">
+    <path d="M560 -60 L1120 -60 L1700 900 L1700 1060 L1320 1060 Z"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".55"/>
+  <rect width="1600" height="1000" filter="url(#dust)" opacity=".22"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>

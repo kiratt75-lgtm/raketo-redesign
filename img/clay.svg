@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="sun" cx="24%" cy="12%" r="105%"><stop offset="0" stop-color="#D9794A"/><stop offset="0.42" stop-color="#C0603A"/><stop offset="0.8" stop-color="#A04A26"/><stop offset="1" stop-color="#7E3719"/></radialGradient>
+    <radialGradient id="vig" cx="50%" cy="46%" r="78%"><stop offset=".55" stop-color="#2A0E04" stop-opacity="0"/><stop offset="1" stop-color="#2A0E04" stop-opacity="0.5"/></radialGradient>
+    <radialGradient id="ball" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#F1FF9A"/><stop offset=".6" stop-color="#D7F264"/><stop offset="1" stop-color="#9DB83A"/></radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 1.1 -.52"/></filter>
+    <filter id="dust" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .92  0 0 0 0 .8  0 0 0 1.2 -.72"/></filter>
+    <filter id="patch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .008" numOctaves="3" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.82  0 0 0 0 0.62  0 0 0 1.5 -.62"/></filter>
+    <filter id="streak" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".0018 .11" numOctaves="2" seed="9"/><feColorMatrix type="matrix" values="0 0 0 0 0.22  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 1.3 -.55"/></filter>
+    <filter id="worn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.2"/></filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="soft3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sun)"/>
+  <rect width="1600" height="1000" filter="url(#patch)" opacity="0.2"/>
+  <g transform="translate(820 540) rotate(-17) scale(1.72)">
+    <rect x="-900" y="-600" width="1800" height="1200" filter="url(#streak)" opacity=".5"/>
+    <g fill="none" stroke="#FBF3E6" stroke-width="2.3" filter="url(#worn)" opacity=".9"><path d="M-900 150H900"/><path d="M-120 150V-600"/></g>
+  </g>
+  <g fill="#2A0E04" filter="url(#soft)" opacity="0.34">
+    <path d="M-80 -60 L520 -60 L1280 1060 L560 1060 Z"/>
+    <path d="M1180 -60 L1420 -60 L1700 420 L1700 760 Z" opacity=".8"/>
+  </g>
+  <g fill="#FFD9B0" filter="url(#soft)" opacity=".16"><path d="M560 -60 L1120 -60 L1700 900 L1700 1060 L1320 1060 Z"/></g>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.55"/>
+  <rect width="1600" height="1000" filter="url(#dust)" opacity="0.22"/>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg>

@@ -5,7 +5,7 @@ import {
 } from './data.js';
 import { teamDelta, americanoRounds, vaticanoRound, americanoStandings, liveNew, livePoint, liveResult } from './scoring.js';
 
-const KEY = 'raketo-concepts-v4';
+const KEY = 'raketo-app-v5';
 const subs = new Set();
 const notifySubs = new Set();
 
