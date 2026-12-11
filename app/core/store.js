@@ -9,12 +9,22 @@ const KEY = 'raketo-app-v5';
 const subs = new Set();
 const notifySubs = new Set();
 
+// The landing page and the app share one language choice.
+const LANG_KEY = 'raketo-lang';
+function prefLang() {
+  try { const l = localStorage.getItem(LANG_KEY); if (l === 'ru' || l === 'en') return l; } catch (e) { /* ignore */ }
+  return null;
+}
 function load() {
+  const pref = prefLang();
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) { const s = JSON.parse(raw); if (s && s.v === 4) return s; }
+    if (raw) { const s = JSON.parse(raw); if (s && s.v === 4) { if (pref) s.lang = pref; return s; } }
   } catch (e) { /* ignore */ }
-  return makeSeed();
+  const seed = makeSeed();
+  const nav = typeof navigator !== 'undefined' ? String(navigator.language || '').toLowerCase() : '';
+  seed.lang = pref || (nav.startsWith('ru') ? 'ru' : 'en');
+  return seed;
 }
 let state = load();
 let saveTimer = 0;
@@ -314,7 +324,7 @@ export const act = {
   setCity(id) { store.update((s) => { s.city = id; }); },
   setSport(sp) { store.update((s) => { s.sport = sp; }); },
   setTheme(th) { store.update((s) => { s.theme = th; }); },
-  setLang(l) { store.update((s) => { s.lang = l; }); },
+  setLang(l) { store.update((s) => { s.lang = l; }); try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ } },
   toggleSetting(k) { store.update((s) => { s.settings[k] = !s.settings[k]; }); },
   updateMe(patch) { store.update((s) => { Object.assign(s.me, patch); }); },
   setPrivacy(k, v) { store.update((s) => { s.me.privacy[k] = v; }); },

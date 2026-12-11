@@ -1,36 +1,331 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F2EEE5">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Raketo: partners at your level, court booking, an honest rating and tournaments for tennis, padel and squash. Unofficial redesign concept with fictional data.">
-  <title>Raketo</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#3B1D10">
+  <meta name="description" content="Raketo: партнёры вашего уровня, бронь корта и честный рейтинг для тенниса, падела и сквоша. Неофициальный концепт с вымышленными данными.">
+  <title>Raketo · теннис без долгих переписок</title>
+  <link rel="icon" href="app/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="app/icon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Jost:wght@400;500;600&display=swap">
-  <link rel="preload" as="image" href="img/court-tennis.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="app/img/court-tennis.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="lp/lp.css">
   <script>
-    // paint the saved theme before the app loads
-    try {
-      var p = JSON.parse(localStorage.getItem('raketo-ui-v5') || '{}');
-      var th = p.theme || 'light';
-      if (th === 'system') th = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = th;
-    } catch (e) { /* default light */ }
+    // pick the language before first paint: saved choice, then the browser language
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem('raketo-lang'); } catch (e) { /* ignore */ }
+      if (l !== 'ru' && l !== 'en') l = String(navigator.language || '').toLowerCase().indexOf('ru') === 0 ? 'ru' : 'en';
+      document.documentElement.lang = l;
+      document.documentElement.className = l === 'en' ? 'js i18n-pending' : 'js';
+      setTimeout(function () { document.documentElement.classList.add('rv-all'); document.documentElement.classList.remove('i18n-pending'); }, 3000);
+    })();
   </script>
-  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <div id="app" class="app"></div>
-  <div id="sheet-root"></div>
-  <div id="banner" class="banner" aria-live="polite"></div>
-  <div id="toasts" class="toasts" aria-live="polite"></div>
-  <noscript><p style="padding:24px;font-family:sans-serif">Raketo needs JavaScript.</p></noscript>
-  <script type="module" src="js/app.js"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="i-search"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></g>
+    <g id="i-court"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14M3.5 12h4M16.5 12h4M7.5 8.5v7M16.5 8.5v7"/></g>
+    <g id="i-chart"><path d="M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/><path d="M4 20h16"/></g>
+    <g id="i-bolt"><path d="M13 3L5 13.5h6L10 21l9-11h-6.5L13 3z"/></g>
+    <g id="i-cup"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.6 3.4M16 5.5h2.5a2.5 2.5 0 0 1-2.6 3.4M12 13v4M8.5 20h7M10 17h4"/></g>
+    <g id="i-chat"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></g>
+    <g id="i-pin"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></g>
+    <g id="i-check"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+    <g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top" aria-label="Raketo"><span>RAKETO</span><i aria-hidden="true"></i></a>
+    <nav class="nav-links" aria-label="Разделы" data-i-aria="nav_aria">
+      <a href="#features" data-i="nav_features">Возможности</a>
+      <a href="#how" data-i="nav_how">Как это работает</a>
+      <a href="#rating" data-i="nav_rating">Рейтинг</a>
+      <a href="#faq" data-i="nav_faq">Вопросы</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Язык" data-i-aria="lang_aria">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-lime btn-sm nav-cta" href="app/"><span class="cta-long" data-i="nav_cta">Открыть приложение</span><span class="cta-short" data-i="nav_cta_short">Открыть</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <section class="hero art">
+    <img class="art-img" src="app/img/court-tennis.svg" alt="" decoding="async" draggable="false">
+    <span class="art-scrim" aria-hidden="true"></span>
+    <div class="wrap hero-in">
+      <div class="hero-copy">
+        <span class="glass-chip" data-i="hero_chip">Теннис · Падел · Сквош</span>
+        <h1 data-i="hero_h">Больше тенниса.<br>Меньше переписок.</h1>
+        <p class="hero-lead" data-i="hero_lead">Raketo находит партнёров вашего уровня, бронирует корт и честно считает рейтинг. Вам остаётся выйти и сыграть.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="app/" data-i="cta_open">Открыть Raketo</a>
+          <a class="btn btn-glass" href="#how" data-i="cta_how">Как это работает</a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i="fact_1">Работает в браузере, ничего не нужно ставить</span></li>
+          <li><svg viewBox="0 0 24 24"><use href="#i-check"/></svg><span data-i="fact_2">Телефон, планшет и компьютер</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="float float-a glass">
+          <span class="label" data-i="fl_next">Бронь подтверждена</span>
+          <b class="num">19:00</b>
+          <small><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg><span data-i="fl_where">Сегодня · корт 3</span></small>
+        </div>
+        <div class="phone"><img data-shot="home" src="lp/shots/home-ru.webp" width="780" height="1688" alt="" decoding="async"></div>
+        <div class="float float-b">
+          <span class="label" data-i="fl_rating">Шансы на победу</span>
+          <b class="num">58%</b>
+          <small class="up" data-i="fl_vs">против Leon B.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="label" data-i="f_eyebrow">Что внутри</p>
+        <h2 data-i="f_h">Всё, чтобы играть чаще</h2>
+        <p class="sec-lead" data-i="f_lead">Один сервис вместо чатов, таблиц и звонков администратору клуба.</p>
+      </div>
+
+      <div class="bento">
+        <article class="b-card b-art art rv">
+          <img class="art-img" src="app/img/court-tennis.svg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:70% 30%">
+          <span class="art-scrim" aria-hidden="true"></span>
+          <div class="b-text">
+            <p class="label" data-i="b1_eyebrow">Партнёры</p>
+            <h3 data-i="b1_h">Соперник вашего уровня уже ищет игру</h3>
+            <p data-i="b1_p">Открытые игры рядом, с уровнем, временем и расстоянием. Откликнитесь или создайте свою за четыре шага.</p>
+          </div>
+          <ul class="games glass" aria-hidden="true">
+            <li><span class="g-when"><small data-i="g_today">Сегодня</small><b class="num">20:00</b></span><span class="g-who"><b>Arun Chaiyo</b><small><span data-i="g_singles">Одиночка</span> · 3–4.5 · 2.4 <span data-i="km">км</span></small></span><span class="g-join" data-i="g_join">Играть</span></li>
+            <li><span class="g-when"><small data-i="g_tomorrow">Завтра</small><b class="num">17:00</b></span><span class="g-who"><b>Dina Saar</b><small><span data-i="g_singles">Одиночка</span> · 4.5–6 · 4 <span data-i="km">км</span></small></span><span class="g-join" data-i="g_join">Играть</span></li>
+            <li><span class="g-when"><small data-i="g_tomorrow">Завтра</small><b class="num">18:00</b></span><span class="g-who"><b>Anya B. + Nina H.</b><small><span data-i="g_doubles">Пара</span> · 4–5.5 · 9.3 <span data-i="km">км</span></small></span><span class="g-join" data-i="g_join">Играть</span></li>
+          </ul>
+        </article>
+
+        <article class="b-card b-green rv">
+          <div class="b-text">
+            <p class="label" data-i="b2_eyebrow">Рейтинг</p>
+            <h3 data-i="b2_h">Число, которое растёт вместе с вами</h3>
+          </div>
+          <div class="rate" aria-hidden="true">
+            <div class="rate-top"><b class="num">3.447</b><span class="chip-up" data-i="fl_up">+0.022 за месяц</span></div>
+            <svg class="rate-chart" viewBox="0 0 400 130" preserveAspectRatio="none">
+              <defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D7F264" stop-opacity=".34"/><stop offset="1" stop-color="#D7F264" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 112 L60 100 L120 90 L180 66 L240 44 L300 30 L350 32 L400 20 L400 130 L0 130 Z" fill="url(#rg)"/>
+              <path d="M0 112 L60 100 L120 90 L180 66 L240 44 L300 30 L350 32 L400 20" fill="none" stroke="#D7F264" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <p class="rate-foot" data-i="b2_foot">14-е место в городе · уровень «Средний»</p>
+          </div>
+        </article>
+
+        <article class="b-card rv">
+          <span class="b-ic"><svg viewBox="0 0 24 24"><use href="#i-court"/></svg></span>
+          <h3 data-i="b3_h">Корт в удобное время</h3>
+          <p data-i="b3_p">Свободные слоты всех клубов города, бронь в пару касаний и делёж оплаты с партнёрами.</p>
+          <div class="slots" aria-hidden="true">
+            <span class="slot busy">18:00</span><span class="slot">18:30</span><span class="slot on">19:00</span><span class="slot">19:30</span>
+          </div>
+        </article>
+
+        <article class="b-card rv">
+          <span class="b-ic"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span>
+          <h3 data-i="b4_h">Живой счёт</h3>
+          <p data-i="b4_p">Телефон у сетки вместо табло: касание по своей половине, и геймы, сеты и подача считаются сами.</p>
+          <div class="score" aria-hidden="true"><span class="s-opp"><small>Leon B.</small><b class="num">15</b></span><span class="s-me"><small data-i="you">Вы</small><b class="num">30</b></span></div>
+        </article>
+
+        <article class="b-card rv">
+          <span class="b-ic"><svg viewBox="0 0 24 24"><use href="#i-cup"/></svg></span>
+          <h3 data-i="b5_h">Турниры и американо</h3>
+          <p data-i="b5_p">Лиги, кубки и вечерние американо: сетка, раунды и таблица собираются автоматически.</p>
+          <ol class="table" aria-hidden="true"><li><i>1</i><span>Sara L.</span><b class="num">29</b></li><li><i>2</i><span>Lukas R.</span><b class="num">26</b></li><li><i>3</i><span>Max F.</span><b class="num">25</b></li></ol>
+        </article>
+
+        <article class="b-card rv">
+          <span class="b-ic"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span>
+          <h3 data-i="b6_h">Чаты и сообщества</h3>
+          <p data-i="b6_p">Чат матча, клубные группы и приглашения. Договориться можно, не выходя из игры.</p>
+          <div class="bubbles" aria-hidden="true"><span class="bub me" data-i="bub_1">Корт 3 забронирован на 18:00</span><span class="bub" data-i="bub_2">Отлично. Возьму новые мячи</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="sec sec-tint" id="how">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="label" data-i="h_eyebrow">Как это работает</p>
+        <h2 data-i="h_h">От идеи сыграть до счёта на табло</h2>
+      </div>
+      <ol class="steps">
+        <li class="step rv">
+          <div class="shot"><img data-shot="play" src="lp/shots/play-ru.webp" width="780" height="1688" alt="Экран открытых игр в приложении Raketo" data-i-alt="alt_play" loading="lazy" decoding="async"></div>
+          <span class="step-n num">01</span>
+          <h3 data-i="s1_h">Найдите игру</h3>
+          <p data-i="s1_p">Выберите открытую игру по уровню и времени или создайте свою. Заявки приходят сами.</p>
+        </li>
+        <li class="step rv">
+          <div class="shot"><img data-shot="book" src="lp/shots/book-ru.webp" width="780" height="1688" alt="Экран бронирования корта в приложении Raketo" data-i-alt="alt_book" loading="lazy" decoding="async"></div>
+          <span class="step-n num">02</span>
+          <h3 data-i="s2_h">Забронируйте корт</h3>
+          <p data-i="s2_p">День, время, корт. Занятые слоты видны сразу, сумму можно разделить с партнёрами.</p>
+        </li>
+        <li class="step rv">
+          <div class="shot"><img data-shot="done" src="lp/shots/done-ru.webp" width="780" height="1688" alt="Экран сыгранного матча в приложении Raketo" data-i-alt="alt_done" loading="lazy" decoding="async"></div>
+          <span class="step-n num">03</span>
+          <h3 data-i="s3_h">Сыграйте и внесите счёт</h3>
+          <p data-i="s3_p">Внесите счёт после матча. Рейтинг обновляется сразу, а матч остаётся в архиве.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- web: any screen -->
+  <section class="sec" id="web">
+    <div class="wrap web">
+      <div class="sec-head rv">
+        <p class="label" data-i="w_eyebrow">В браузере</p>
+        <h2 data-i="w_h">Открывается по ссылке на любом экране</h2>
+        <p class="sec-lead" data-i="w_lead">Ничего не нужно скачивать. На телефоне Raketo выглядит как приложение, на компьютере раскрывается в две колонки с боковым меню.</p>
+        <a class="btn btn-dark" href="app/" data-i="cta_try">Попробовать сейчас</a>
+      </div>
+      <div class="devices rv" aria-hidden="true">
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>raketo-redesign.onrender.com</span></div>
+          <img data-shot="desk" src="lp/shots/desk-ru.webp" width="1440" height="900" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="phone phone-sm"><img data-shot="match" src="lp/shots/match-ru.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- rating -->
+  <section class="sec sec-green" id="rating">
+    <div class="wrap split">
+      <div class="split-copy rv">
+        <p class="label" data-i="r_eyebrow">Рейтинг</p>
+        <h2 data-i="r_h">Рейтинг, которому можно верить</h2>
+        <p class="sec-lead" data-i="r_lead">Одна понятная шкала для каждого вида спорта. Она считается только по сыгранным матчам.</p>
+        <ul class="ticks">
+          <li><span class="tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><b data-i="r1_h">Каждый матч что-то меняет</b><p data-i="r1_p">Победа над сильным соперником даёт больше, чем над равным. Поражение от сильного почти ничего не отнимает.</p></div></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><b data-i="r2_h">Шансы видны до игры</b><p data-i="r2_p">Перед матчем Raketo показывает вероятность победы каждой стороны.</p></div></li>
+          <li><span class="tick"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div><b data-i="r3_h">История и место в городе</b><p data-i="r3_p">График за три, шесть и двенадцать месяцев, таблица города и личные встречи.</p></div></li>
+        </ul>
+      </div>
+      <div class="split-visual rv" aria-hidden="true">
+        <div class="phone"><img data-shot="rating" src="lp/shots/rating-ru.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></div>
+        <div class="odds">
+          <span class="label" data-i="odds_label">Шансы на победу</span>
+          <div class="odds-row"><b class="num">58%</b><span data-i="you">Вы</span><span class="odds-r">Leon B.</span><b class="num clay">42%</b></div>
+          <div class="odds-bar"><i style="width:58%"></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- sports -->
+  <section class="sec" id="sports">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <p class="label" data-i="sp_eyebrow">Три вида спорта</p>
+        <h2 data-i="sp_h">Один профиль, три корта</h2>
+      </div>
+      <div class="sports">
+        <a class="sport art rv" href="app/">
+          <img class="art-img" src="app/img/court-tennis.svg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% 50%">
+          <span class="art-scrim" aria-hidden="true"></span>
+          <span class="sport-body"><b data-i="sp1_h">Теннис</b><small data-i="sp1_p">Одиночки и пары на грунте, харде и траве</small></span>
+        </a>
+        <a class="sport art art-padel rv" href="app/">
+          <img class="art-img" src="app/img/court-padel.svg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:40% 50%">
+          <span class="art-scrim" aria-hidden="true"></span>
+          <span class="sport-body"><b data-i="sp2_h">Падел</b><small data-i="sp2_p">Пары, американо и вечерние миксы</small></span>
+        </a>
+        <a class="sport art art-squash rv" href="app/">
+          <img class="art-img" src="app/img/court-squash.svg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:60% 50%">
+          <span class="art-scrim" aria-hidden="true"></span>
+          <span class="sport-body"><b data-i="sp3_h">Сквош</b><small data-i="sp3_p">Быстрые матчи и клубные лестницы</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="sec sec-tint" id="faq">
+    <div class="wrap faq">
+      <div class="sec-head rv">
+        <p class="label" data-i="q_eyebrow">Вопросы</p>
+        <h2 data-i="q_h">Коротко о главном</h2>
+      </div>
+      <div class="faq-list rv">
+        <details open>
+          <summary><span data-i="q1_q">Сколько это стоит?</span><i aria-hidden="true"></i></summary>
+          <p data-i="q1_a">Всё, что нужно для игры, бесплатно: поиск партнёров, бронь, счёт и рейтинг. Членство Premium добавляет подробную статистику и приоритет в бронировании.</p>
+        </details>
+        <details>
+          <summary><span data-i="q2_q">Нужно ли что-то устанавливать?</span><i aria-hidden="true"></i></summary>
+          <p data-i="q2_a">Нет. Raketo открывается в браузере на телефоне, планшете и компьютере. При желании ярлык можно добавить на главный экран.</p>
+        </details>
+        <details>
+          <summary><span data-i="q3_q">Как определяется мой уровень?</span><i aria-hidden="true"></i></summary>
+          <p data-i="q3_a">При первом входе короткий тест из пяти вопросов даёт стартовый рейтинг. Дальше его двигают только результаты матчей.</p>
+        </details>
+        <details>
+          <summary><span data-i="q4_q">Это настоящий сервис?</span><i aria-hidden="true"></i></summary>
+          <p data-i="q4_a">Это неофициальный концепт редизайна. Все игроки, клубы и цены вымышлены, аккаунты и оплата не нужны, данные хранятся только в вашем браузере.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- final cta -->
+  <section class="final-wrap">
+    <div class="wrap">
+      <div class="final art rv">
+        <img class="art-img" src="app/img/court-tennis.svg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:30% 60%">
+        <span class="art-scrim" aria-hidden="true"></span>
+        <h2 data-i="fin_h">Корт свободен.<br>Осталось выйти.</h2>
+        <p data-i="fin_p">Откройте Raketo и посмотрите, кто играет сегодня рядом с вами.</p>
+        <a class="btn btn-primary" href="app/" data-i="cta_open">Открыть Raketo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="wordmark" aria-label="Raketo"><span>RAKETO</span><i aria-hidden="true"></i></span>
+      <p data-i="foot_tag">Теннис, падел и сквош без долгих переписок.</p>
+    </div>
+    <nav class="foot-links" aria-label="Ссылки" data-i-aria="foot_aria">
+      <a href="#features" data-i="nav_features">Возможности</a>
+      <a href="#how" data-i="nav_how">Как это работает</a>
+      <a href="#rating" data-i="nav_rating">Рейтинг</a>
+      <a href="app/" data-i="nav_cta">Открыть приложение</a>
+    </nav>
+    <p class="foot-note" data-i="foot_note">Неофициальный концепт редизайна. Данные вымышленные, оплаты и аккаунтов нет.</p>
+  </div>
+</footer>
+
+<script src="lp/lp.js" defer></script>
 </body>
 </html>
